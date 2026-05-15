@@ -1,35 +1,64 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        headerStyle: {
+          backgroundColor: "#111827",
+        },
+
+        headerTintColor: "#fff",
+
+        headerTitleStyle: {
+          fontWeight: "bold",
+          fontSize: 20,
+        },
+
+        tabBarStyle: {
+          backgroundColor: "#111827",
+          borderTopWidth: 0,
+          height: 70,
+          paddingBottom: 10,
+        },
+
+        tabBarActiveTintColor: "#ff6b57",
+        tabBarInactiveTintColor: "##888",
+      }
+
+      }
+     >
+
       <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+      name="index"
+      options={{
+        title: "Home",
+
+        tabBarIcon: ({ color, size}) => (
+          <Ionicons
+          name="home"
+          size={size}
+          color={color}
+        />
+        ),
+      }}
+    />
+          <Tabs.Screen
+      name="about"
+      options={{
+        title: "About",
+
+        tabBarIcon: ({ color, size}) => (
+          <Ionicons
+          name="information-circle"
+          size={size}
+          color={color}
+        />
+        ),
+      }}
+    />
+  </Tabs>
+
   );
 }
